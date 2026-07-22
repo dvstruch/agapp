@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 255 255 255;
+  --foreground: 23 23 23;
+}
+.dark {
+  --background: 17 17 20;
+  --foreground: 237 237 240;
+}
+
+body {
+  background-color: rgb(var(--background));
+  color: rgb(var(--foreground));
+}
+
+/* Best-effort защита изображений от простого сохранения */
+.protected-image {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
+}
+.protected-image-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+.watermark-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0.18;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transform: rotate(-30deg);
+  font-size: 1.5rem;
+  user-select: none;
+}

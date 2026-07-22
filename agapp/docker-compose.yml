@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    # Supabase используется как managed backend (облако), поэтому отдельного контейнера БД
+    # в этом compose нет. Если нужен self-hosted Supabase — см. README, раздел
+    # "Альтернатива: self-hosted Supabase на том же VPS".
